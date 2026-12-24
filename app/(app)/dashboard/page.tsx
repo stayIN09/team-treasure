@@ -25,8 +25,11 @@ export default async function DashboardPage() {
           <li key={m.team_id}>
             <Link href={`/teams/${m.team_id}`}
               className="flex justify-between border rounded p-3 hover:bg-gray-50">
-              <span className="font-medium">{m.teams.name}</span>
-              <span className="text-xs text-gray-500 uppercase">{m.role}</span>
+<span className="font-medium">
+  {Array.isArray(m.teams)
+    ? m.teams[0]?.name
+    : (m.teams as { name?: string } | null)?.name}
+</span>              <span className="text-xs text-gray-500 uppercase">{m.role}</span>
             </Link>
           </li>
         ))}

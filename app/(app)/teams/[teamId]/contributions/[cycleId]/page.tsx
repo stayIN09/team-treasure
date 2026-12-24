@@ -62,7 +62,7 @@ export default async function CyclePage(
           return (
             <li key={m.user_id} className="flex items-center justify-between p-3 gap-2">
               <div className="min-w-0">
-                <div className="font-medium truncate">{m.profiles.full_name}</div>
+
                 <div className="text-xs text-gray-500">{m.role}</div>
               </div>
               <div className="flex gap-2 shrink-0">

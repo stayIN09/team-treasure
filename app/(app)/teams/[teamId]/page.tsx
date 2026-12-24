@@ -75,8 +75,10 @@ export default async function TeamDashboard(
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">
-                  Current collection · {currentCycle.contribution_types.name}
-                </p>
+(Array.isArray(SOMETHING.contribution_types)
+  ? SOMETHING.contribution_types[0]?.name
+  : SOMETHING.contribution_types?.name)
+                  </p>
                 <h2 className="mt-1 text-xl font-semibold text-slate-950">{currentCycle.title}</h2>
                 <p className="mt-1 text-sm text-slate-600">
                   {currentCycle.amount_expected_per_member} per member
@@ -133,8 +135,7 @@ export default async function TeamDashboard(
                       : 'bg-slate-100 text-slate-600'
                   const name = Array.isArray(member.profiles)
                     ? member.profiles[0]?.full_name
-                    : member.profiles?.full_name
-
+: (member.profiles as { full_name?: string } | null)?.full_name
                   return (
                     <li key={member.user_id} className="flex items-center justify-between gap-3 py-3">
                       <div className="flex min-w-0 items-center gap-3">
@@ -192,8 +193,11 @@ export default async function TeamDashboard(
                   >
                     <div>
                       <p className="font-medium text-slate-900">{cycle.title}</p>
-                      <p className="mt-1 text-xs text-slate-500">{cycle.contribution_types.name}</p>
-                    </div>
+<p className="mt-1 text-xs text-slate-500">
+  {(Array.isArray(cycle.contribution_types)
+    ? cycle.contribution_types[0]?.name
+    : (cycle.contribution_types as { name?: string } | null)?.name) || 'Unnamed contribution'}
+</p>                    </div>
                     <div className="text-right">
                       <p className="text-sm font-semibold tabular-nums text-slate-900">{counts.total} collected</p>
                       <p className="mt-1 text-xs text-slate-500">{counts.paid} of {members?.length ?? 0} paid</p>

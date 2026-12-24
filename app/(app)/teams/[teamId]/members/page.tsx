@@ -30,9 +30,20 @@ export default async function MembersPage(
         {members?.map(m => (
           <li key={m.user_id} className="flex items-center justify-between p-3 gap-2">
             <div className="min-w-0">
-              <div className="font-medium truncate">{m.profiles.full_name || '—'}</div>
-              <div className="text-xs text-gray-500">{m.profiles.phone || ''}</div>
-            </div>
+  {(() => {
+    const profile = Array.isArray(m.profiles)
+      ? m.profiles[0]
+      : (m.profiles as { full_name?: string; phone?: string } | null);
+    return (
+      <>
+        <p className="font-medium truncate">{profile?.full_name}</p>
+        {profile?.phone && (
+          <p className="text-xs text-gray-500">{profile.phone}</p>
+        )}
+      </>
+    );
+  })()}
+</div>
             <div className="flex gap-2 items-center shrink-0">
               <form action={updateRole} className="flex gap-1">
                 <input type="hidden" name="teamId" value={teamId} />
